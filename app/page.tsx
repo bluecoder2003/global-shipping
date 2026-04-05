@@ -1,65 +1,154 @@
-import Image from "next/image";
+"use client"
+import {
+  GridFour,
+  ShippingContainer,
+  AddressBook,
+  TruckTrailer,
+  Package,
+  ArrowUpRight,
+  Path,
+} from "@phosphor-icons/react";
+import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { AlertBanner } from "@/components/dashboard/AlertBanner";
+import { StatCard } from "@/components/dashboard/StatCard";
+import { MapView } from "@/components/dashboard/MapView";
+import type {
+  AlertConfig,
+  MapPin,
+  NavItemConfig,
+  StatCardConfig,
+  UserProfile,
+} from "@/types/shipping";
 
-export default function Home() {
+// ─── Static data ──────────────────────────────────────────────────────────────
+
+const USER: UserProfile = {
+  name: "Arvind Gupta",
+  role: "Operations Manager",
+};
+
+const NAV_ITEMS: NavItemConfig[] = [
+  {
+    label: "Home",
+    href: "/",
+    icon: <GridFour weight="duotone" className="size-5" />,
+  },
+  {
+    label: "Shipment",
+    href: "/shipment",
+    icon: <ShippingContainer weight="duotone" className="size-5" />,
+  },
+  {
+    label: "Vendor",
+    href: "/vendor",
+    icon: <AddressBook weight="duotone" className="size-5" />,
+  },
+];
+
+const ALERTS: AlertConfig[] = [
+  {
+    id: "alert-1",
+    severity: "critical",
+    title: "5 critical disruptions detected across routes",
+    description:
+      "Delays reported near Panama Canal and two European ports. Review impacted shipments to initiate response.",
+    href: "/shipment?filter=disrupted",
+  },
+];
+
+const STATS: StatCardConfig[] = [
+  {
+    id: "stat-late",
+    label: "Shipments running late",
+    value: 5,
+    icon: <TruckTrailer weight="duotone" className="size-[23px]" />,
+    href: "/shipment?filter=late",
+  },
+  {
+    id: "stat-delivery",
+    label: "Out for delivery",
+    value: 3,
+    icon: <Package weight="duotone" className="size-[23px]" />,
+    href: "/shipment?filter=out-for-delivery",
+  },
+  {
+    id: "stat-early",
+    label: "Shipments running early",
+    value: 8,
+    icon: <ArrowUpRight weight="duotone" className="size-[23px]" />,
+    href: "/shipment?filter=early",
+  },
+  {
+    id: "stat-active",
+    label: "Active Shipments",
+    value: 20,
+    icon: <Path weight="duotone" className="size-[23px]" />,
+    href: "/shipment?filter=active",
+  },
+];
+
+const MAP_PINS: MapPin[] = [
+  { id: "p1", lat: 50, lng: -5, status: "running-late" },
+  { id: "p2", lat: 48, lng: 2, status: "on-time" },
+  { id: "p3", lat: 35, lng: 25, status: "running-early" },
+  { id: "p4", lat: 22, lng: 114, status: "running-early" },
+  { id: "p5", lat: 1, lng: 104, status: "on-time" },
+  { id: "p6", lat: 40, lng: -74, status: "running-late" },
+  { id: "p7", lat: 34, lng: -118, status: "running-early" },
+  { id: "p8", lat: -23, lng: -46, status: "emergency" },
+  { id: "p9", lat: -34, lng: 151, status: "on-time" },
+  { id: "p10", lat: 55, lng: 37, status: "running-late" },
+  { id: "p11", lat: 31, lng: 121, status: "running-early" },
+  { id: "p12", lat: 25, lng: 55, status: "running-late" },
+  { id: "p13", lat: 14, lng: -17, status: "on-time" },
+  { id: "p14", lat: -4, lng: 15, status: "emergency" },
+];
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <DashboardLayout
+      user={USER}
+      navItems={NAV_ITEMS}
+      notificationCount={3}
+      messageCount={1}
+    >
+      <div className="flex flex-col gap-6">
+        {/* Greeting */}
+        <div className="flex flex-col gap-2.5">
+          <h1 className="text-[28px] font-medium text-black tracking-tight leading-none">
+            Hello, {USER.name}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg font-normal text-muted tracking-tight leading-relaxed">
+            Here&apos;s the current status for today
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Alerts */}
+        <div className="flex flex-col gap-5">
+          {ALERTS.map((alert) => (
+            <AlertBanner key={alert.id} alert={alert} />
+          ))}
+
+          {/* Stat cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {STATS.map((stat) => (
+              <StatCard
+                key={stat.id}
+                label={stat.label}
+                value={stat.value}
+                icon={stat.icon}
+                href={stat.href}
+                iconBgClassName={stat.iconBgClassName}
+              />
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+
+        {/* Map */}
+        <MapView pins={MAP_PINS} className="h-[406px]" />
+      </div>
+    </DashboardLayout>
   );
 }
