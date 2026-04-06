@@ -4,21 +4,32 @@
   /* Brand palette */
   --color-brand: #000db5;
   --color-brand-secondary: #1b53fe;
+  --color-brand-hover: #0009a0;
 
-  /* Status colors */
+  /* Status colors + text variants */
   --color-danger: #db2424;
-  --color-warning: #ffc002;
-  --color-success: #4da103;
+  --color-danger-bg: #fff2f1;
 
-  /* UI surface */
-  --color-border: #f5f5f5;
+  --color-warning: #ffc002;
+  --color-warning-dark: #92700a;
+
+  --color-success: #4da103;
+  --color-success-dark: #3a7a02;
+
+  /* UI surfaces */
+  --color-border: #e8e8e8;
   --color-surface: #f9f9f9;
+  --color-surface-hover: #f3f3f3;
   --color-muted: #8e8e8e;
 
   /* Typography */
   --font-family-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
 
-  /* Spacing scale used consistently across the design */
+  /* Layout */
   --spacing-sidebar: 250px;
   --spacing-topbar: 76px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
 }

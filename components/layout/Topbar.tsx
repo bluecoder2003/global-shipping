@@ -23,7 +23,7 @@ export function Topbar({
   return (
     <header
       className={cn(
-        "bg-white border-b border-border flex items-center justify-between px-10 h-[76px] shrink-0",
+        "bg-white border-b border-border flex items-center justify-between px-10 h-[76px] shrink-0 sticky top-0 z-10",
         className
       )}
     >

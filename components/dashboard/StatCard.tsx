@@ -20,12 +20,12 @@ export function StatCard({
   value,
   icon,
   href = "#",
-  iconBgClassName = "bg-[rgba(0,13,181,0.1)]",
+  iconBgClassName = "bg-brand/10",
   iconColorClassName = "text-brand",
   className,
 }: StatCardProps) {
   return (
-    <Card className={cn("flex flex-col justify-between p-5 h-[194px]", className)}>
+    <Card className={cn("flex flex-col justify-between p-5 h-[194px] hover:shadow-card-hover transition-shadow", className)}>
       {/* Icon */}
       <div
         className={cn(
@@ -41,7 +41,7 @@ export function StatCard({
       {/* Value + CTA */}
       <div className="flex items-end gap-1 w-full">
         <div className="flex flex-col gap-2.5 flex-1 min-w-0">
-          <p className="text-base font-medium text-muted leading-6 tracking-tight">
+          <p className="text-sm font-medium text-muted leading-5 tracking-tight">
             {label}
           </p>
           <p className="text-[42px] font-medium text-black leading-none tracking-tight">
@@ -50,7 +50,7 @@ export function StatCard({
         </div>
         <Link
           href={href}
-          className="shrink-0 bg-[rgba(0,13,181,0.1)] text-brand text-sm font-medium px-2.5 py-1 rounded-md hover:bg-[rgba(0,13,181,0.15)] transition-colors tracking-tight"
+          className="shrink-0 bg-brand/10 text-brand text-sm font-medium px-2.5 py-1 rounded-md hover:bg-brand/15 transition-colors tracking-tight"
         >
           View All
         </Link>

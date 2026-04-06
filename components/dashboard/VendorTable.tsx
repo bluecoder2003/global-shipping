@@ -67,7 +67,7 @@ export function VendorTable({ vendors, onNotifyAll }: VendorTableProps) {
             {vendors.map((vendor) => (
               <tr
                 key={vendor.id}
-                className="border-b border-border last:border-0 hover:bg-surface transition-colors"
+                className="border-b border-border last:border-0 hover:bg-surface-hover transition-colors"
               >
                 <td className="p-3">
                   <input
@@ -99,7 +99,7 @@ export function VendorTable({ vendors, onNotifyAll }: VendorTableProps) {
         <div className="flex justify-end p-3 border-t border-border">
           <button
             onClick={handleNotifyAll}
-            className="bg-[rgba(0,13,181,0.1)] text-brand text-xs font-medium px-3 py-1.5 rounded-md hover:bg-[rgba(0,13,181,0.15)] transition-colors tracking-tight"
+            className="bg-brand/10 text-brand text-xs font-medium px-3 py-1.5 rounded-md hover:bg-brand/15 transition-colors tracking-tight"
           >
             Notify All Vendors
           </button>

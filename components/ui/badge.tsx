@@ -15,12 +15,12 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded px-2.5 py-0.5 text-xs font-medium tracking-tight",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium tracking-tight",
         {
-          "bg-[rgba(0,13,181,0.1)] text-brand": variant === "brand",
-          "bg-[rgba(219,36,36,0.1)] text-danger": variant === "danger",
-          "bg-[rgba(255,192,2,0.2)] text-[#a07800]": variant === "warning",
-          "bg-[rgba(77,161,3,0.2)] text-[#3a7a02]": variant === "success",
+          "bg-brand/10 text-brand": variant === "brand",
+          "bg-danger/10 text-danger": variant === "danger",
+          "bg-warning/20 text-warning-dark": variant === "warning",
+          "bg-success/15 text-success-dark": variant === "success",
           "bg-surface text-muted": variant === "muted",
         },
         className

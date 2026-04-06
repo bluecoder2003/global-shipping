@@ -25,8 +25,8 @@ export function TransportTabBar({
             className={cn(
               "flex items-center justify-between p-4 rounded-lg text-left transition-all border",
               isActive
-                ? "bg-[rgba(0,13,181,0.05)] border-brand-secondary border-[1.5px]"
-                : "bg-surface border-border hover:bg-white hover:border-black/10"
+                ? "bg-brand/5 border-brand-secondary border-[1.5px] shadow-card"
+                : "bg-surface border-border hover:bg-surface-hover hover:border-black/15"
             )}
           >
             <span className="size-7 flex items-center justify-center text-muted shrink-0">

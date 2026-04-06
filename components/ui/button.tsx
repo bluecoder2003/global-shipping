@@ -20,15 +20,12 @@ export function Button({
       className={cn(
         "inline-flex items-center justify-center font-medium rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 disabled:pointer-events-none",
         {
-          "bg-brand text-white hover:bg-[#0009a0]": variant === "default",
-          "bg-transparent hover:bg-surface": variant === "ghost",
-          "border border-border bg-white hover:bg-surface": variant === "outline",
-          "bg-[rgba(0,13,181,0.1)] text-brand hover:bg-[rgba(0,13,181,0.15)]":
-            variant === "brand",
-          "bg-[rgba(219,36,36,0.1)] text-danger hover:bg-[rgba(219,36,36,0.15)]":
-            variant === "danger",
-          "bg-[rgba(255,192,2,0.15)] text-[#a07800] hover:bg-[rgba(255,192,2,0.25)]":
-            variant === "warning",
+          "bg-brand text-white hover:bg-brand-hover": variant === "default",
+          "bg-transparent hover:bg-surface-hover": variant === "ghost",
+          "border border-border bg-white hover:bg-surface-hover": variant === "outline",
+          "bg-brand/10 text-brand hover:bg-brand/15": variant === "brand",
+          "bg-danger/10 text-danger hover:bg-danger/15": variant === "danger",
+          "bg-warning/15 text-warning-dark hover:bg-warning/25": variant === "warning",
         },
         {
           "h-10 px-4 text-sm": size === "md",

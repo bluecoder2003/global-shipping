@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 function FilterSelect({ label }: { label: string }) {
   return (
-    <button className="w-full flex items-center justify-between border border-border rounded-[4px] p-2 text-xs text-black tracking-tight bg-white hover:bg-surface transition-colors">
+    <button className="w-full flex items-center justify-between border border-border rounded-md p-2 text-xs text-black tracking-tight bg-white hover:bg-surface-hover transition-colors">
       <span>{label}</span>
       <CaretDown className="size-[18px] text-muted shrink-0" />
     </button>
@@ -23,7 +23,7 @@ function DateInput({
   value?: string;
 }) {
   return (
-    <button className="w-full flex items-center justify-between border border-border rounded-[4px] p-2 text-xs tracking-tight bg-white hover:bg-surface transition-colors">
+    <button className="w-full flex items-center justify-between border border-border rounded-md p-2 text-xs tracking-tight bg-white hover:bg-surface-hover transition-colors">
       <span className={value ? "text-black" : "text-muted"}>
         {value ?? placeholder}
       </span>
@@ -94,13 +94,13 @@ export function FilterPanel({
       <div className="flex items-center justify-end gap-2.5">
         <button
           onClick={() => onApply?.({})}
-          className="bg-[rgba(0,13,181,0.1)] text-brand text-xs font-medium px-2.5 py-1 rounded-md hover:bg-[rgba(0,13,181,0.15)] transition-colors tracking-tight"
+          className="bg-brand/10 text-brand text-xs font-medium px-2.5 py-1 rounded-md hover:bg-brand/15 transition-colors tracking-tight"
         >
           Apply Filter
         </button>
         <button
           onClick={onClear}
-          className="bg-border text-black text-xs font-medium px-2.5 py-1 rounded-md hover:bg-[#ebebeb] transition-colors tracking-tight"
+          className="bg-surface text-muted text-xs font-medium px-2.5 py-1 rounded-md hover:bg-surface-hover transition-colors tracking-tight"
         >
           Clear
         </button>
