@@ -58,7 +58,7 @@ export function ShipmentCard({ shipment, className }: ShipmentCardProps) {
   return (
     <div className={cn("flex flex-col w-full", className)}>
       {/* Header */}
-      <div className="bg-[#fff7f7] border border-border rounded-t-[10px] flex items-center justify-between p-5 gap-5">
+      <div className="bg-white border border-border rounded-t-[10px] flex items-center justify-between p-5 gap-5">
         {/* Left: vessel info */}
         <div className="flex flex-col gap-1 text-sm shrink-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -89,7 +89,7 @@ export function ShipmentCard({ shipment, className }: ShipmentCardProps) {
       </div>
 
       {/* Footer */}
-      <div className="bg-border rounded-b-[10px] flex items-center justify-between px-5 py-2.5">
+      <div className="bg-surface border-x border-b border-border rounded-b-[10px] flex items-center justify-between px-5 py-2.5">
         {shipment.delayText ? (
           <div className="flex items-center gap-1.5 shrink-0">
             <SealWarning weight="duotone" className="size-4 text-danger shrink-0" />
@@ -105,7 +105,7 @@ export function ShipmentCard({ shipment, className }: ShipmentCardProps) {
         )}
         <Link
           href={shipment.href ?? "#"}
-          className="bg-[rgba(0,13,181,0.1)] text-brand text-xs font-medium px-2.5 py-1 rounded-md hover:bg-[rgba(0,13,181,0.15)] transition-colors tracking-tight whitespace-nowrap ml-4"
+          className="bg-brand/10 text-brand text-xs font-medium px-2.5 py-1 rounded-md hover:bg-brand/15 transition-colors tracking-tight whitespace-nowrap ml-4"
         >
           View Details
         </Link>

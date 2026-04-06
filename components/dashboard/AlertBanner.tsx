@@ -5,25 +5,22 @@ import type { AlertConfig } from "@/types/shipping";
 
 const SEVERITY_CONFIG = {
   critical: {
-    bg: "bg-[#fff2f1]",
-    iconBg: "bg-[rgba(219,36,36,0.1)]",
+    bg: "bg-danger-bg border border-danger/10",
+    iconBg: "bg-danger/10",
     iconColor: "text-danger",
-    ctaClassName:
-      "bg-[rgba(219,36,36,0.1)] text-danger hover:bg-[rgba(219,36,36,0.15)]",
+    ctaClassName: "bg-danger/10 text-danger hover:bg-danger/15",
   },
   warning: {
-    bg: "bg-[rgba(255,192,2,0.08)]",
-    iconBg: "bg-[rgba(255,192,2,0.2)]",
-    iconColor: "text-[#a07800]",
-    ctaClassName:
-      "bg-[rgba(255,192,2,0.2)] text-[#a07800] hover:bg-[rgba(255,192,2,0.3)]",
+    bg: "bg-warning/8 border border-warning/20",
+    iconBg: "bg-warning/20",
+    iconColor: "text-warning-dark",
+    ctaClassName: "bg-warning/20 text-warning-dark hover:bg-warning/30",
   },
   info: {
-    bg: "bg-[rgba(0,13,181,0.04)]",
-    iconBg: "bg-[rgba(0,13,181,0.1)]",
+    bg: "bg-brand/4 border border-brand/10",
+    iconBg: "bg-brand/10",
     iconColor: "text-brand",
-    ctaClassName:
-      "bg-[rgba(0,13,181,0.1)] text-brand hover:bg-[rgba(0,13,181,0.15)]",
+    ctaClassName: "bg-brand/10 text-brand hover:bg-brand/15",
   },
 } as const;
 

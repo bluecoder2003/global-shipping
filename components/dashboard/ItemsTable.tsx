@@ -51,7 +51,7 @@ export function ItemsTable({ items }: ItemsTableProps) {
               {visible.map((item) => (
                 <tr
                   key={item.id}
-                  className="border-b border-border last:border-0 hover:bg-surface transition-colors"
+                  className="border-b border-border last:border-0 hover:bg-surface-hover transition-colors"
                 >
                   <td className="p-3 font-medium text-black whitespace-nowrap">
                     {item.id}
@@ -75,7 +75,7 @@ export function ItemsTable({ items }: ItemsTableProps) {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="size-6 flex items-center justify-center rounded border border-border text-muted hover:bg-surface disabled:opacity-40 transition-colors"
+              className="size-6 flex items-center justify-center rounded border border-border text-muted hover:bg-surface-hover disabled:opacity-40 transition-colors"
               aria-label="Previous page"
             >
               <CaretLeft className="size-3" />
@@ -88,7 +88,7 @@ export function ItemsTable({ items }: ItemsTableProps) {
                   "size-6 flex items-center justify-center rounded text-xs font-medium transition-colors",
                   p === page
                     ? "bg-brand text-white"
-                    : "border border-border text-muted hover:bg-surface"
+                    : "border border-border text-muted hover:bg-surface-hover"
                 )}
                 aria-label={`Page ${p}`}
               >
@@ -98,7 +98,7 @@ export function ItemsTable({ items }: ItemsTableProps) {
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="size-6 flex items-center justify-center rounded border border-border text-muted hover:bg-surface disabled:opacity-40 transition-colors"
+              className="size-6 flex items-center justify-center rounded border border-border text-muted hover:bg-surface-hover disabled:opacity-40 transition-colors"
               aria-label="Next page"
             >
               <CaretRight className="size-3" />

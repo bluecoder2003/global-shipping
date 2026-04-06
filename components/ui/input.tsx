@@ -18,7 +18,7 @@ export function Input({
     return (
       <div
         className={cn(
-          "flex items-center gap-2.5 border border-border rounded-[4px] px-3 h-10 bg-white focus-within:border-brand/30 transition-colors",
+          "flex items-center gap-2.5 border border-border rounded-md px-3 h-10 bg-white focus-within:border-brand/40 focus-within:shadow-[0_0_0_3px_rgba(0,13,181,0.06)] transition-all",
           wrapperClassName
         )}
       >
@@ -44,7 +44,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "flex h-10 w-full border border-border rounded-[4px] px-3 text-sm bg-white outline-none placeholder:text-black/25 focus:border-brand/30 transition-colors",
+        "flex h-10 w-full border border-border rounded-md px-3 text-sm bg-white outline-none placeholder:text-black/25 focus:border-brand/40 focus:shadow-[0_0_0_3px_rgba(0,13,181,0.06)] transition-all",
         className
       )}
       {...props}

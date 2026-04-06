@@ -58,12 +58,12 @@ export function Sidebar({ user, navItems, className }: SidebarProps) {
               className={cn(
                 "relative flex items-center gap-2.5 px-2.5 py-2.5 rounded-lg text-sm font-medium leading-5 transition-all",
                 isActive
-                  ? "bg-border text-black"
-                  : "text-black/60 hover:text-black hover:bg-surface"
+                  ? "bg-brand/8 text-black"
+                  : "text-black/60 hover:text-black hover:bg-surface-hover"
               )}
             >
               {isActive && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-black rounded-r-sm" />
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-brand rounded-r-sm" />
               )}
               <span className="size-5 shrink-0 flex items-center justify-center">
                 {item.icon}
